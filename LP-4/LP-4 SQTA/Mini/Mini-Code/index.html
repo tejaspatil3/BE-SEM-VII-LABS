@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Live Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <div class="container mx-auto p-6">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-cyan-400">COVID-19 Live Information Hub 🦠</h1>
+            <p class="text-gray-400 mt-2">Real-time data on the global pandemic.</p>
+        </header>
+
+        <section id="global-stats" class="bg-gray-800 p-6 rounded-lg shadow-lg mb-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div>
+                <h3 class="text-xl text-gray-400">Total Cases</h3>
+                <p id="total-cases" class="text-4xl font-semibold text-yellow-400">-</p>
+            </div>
+            <div>
+                <h3 class="text-xl text-gray-400">Total Deaths</h3>
+                <p id="total-deaths" class="text-4xl font-semibold text-red-500">-</p>
+            </div>
+            <div>
+                <h3 class="text-xl text-gray-400">Total Recovered</h3>
+                <p id="total-recovered" class="text-4xl font-semibold text-green-500">-</p>
+            </div>
+        </section>
+
+        <section class="bg-gray-800 p-6 rounded-lg shadow-lg mb-10">
+            <h2 class="text-3xl font-bold mb-4 text-cyan-400">Country Data</h2>
+            <div class="flex flex-col md:flex-row gap-4">
+                <input type="text" id="country-search" class="w-full bg-gray-700 text-white p-3 rounded-lg border-2 border-gray-600 focus:outline-none focus:border-cyan-500" placeholder="Enter a country name...">
+                <button onclick="getCountryData()" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-6 rounded-lg transition duration-300">Search</button>
+            </div>
+            <div id="country-result" class="mt-6 text-center hidden">
+                </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            <section id="registration" class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                <h2 class="text-3xl font-bold mb-4 text-cyan-400">Register Account</h2>
+                <form id="registration-form" class="space-y-4">
+                    <div>
+                        <label for="username" class="block mb-1 font-medium">Username</label>
+                        <input type="text" id="username" class="w-full bg-gray-700 p-2 rounded border border-gray-600 focus:outline-none focus:border-cyan-500">
+                        <small id="username-error" class="text-red-400 hidden">Invalid username.</small>
+                    </div>
+                    <div>
+                        <label for="email" class="block mb-1 font-medium">Email</label>
+                        <input type="email" id="email" class="w-full bg-gray-700 p-2 rounded border border-gray-600 focus:outline-none focus:border-cyan-500">
+                         <small id="email-error" class="text-red-400 hidden">Invalid email address.</small>
+                    </div>
+                    <div>
+                        <label for="password" class="block mb-1 font-medium">Password</label>
+                        <input type="password" id="password" class="w-full bg-gray-700 p-2 rounded border border-gray-600 focus:outline-none focus:border-cyan-500">
+                        <small id="password-error" class="text-red-400 hidden">Password is too weak.</small>
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">Register</button>
+                    <p id="reg-message" class="text-center mt-2"></p>
+                </form>
+            </section>
+
+            <section id="comments" class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                <h2 class="text-3xl font-bold mb-4 text-cyan-400">Comments</h2>
+                <form id="comment-form" class="mb-6">
+                    <div class="mb-4">
+                        <label for="comment-user" class="block mb-1 font-medium">Your Username</label>
+                        <input type="text" id="comment-user" class="w-full bg-gray-700 p-2 rounded border border-gray-600 focus:outline-none focus:border-cyan-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="comment-text" class="block mb-1 font-medium">Your Comment</label>
+                        <textarea id="comment-text" rows="3" class="w-full bg-gray-700 p-2 rounded border border-gray-600 focus:outline-none focus:border-cyan-500" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">Post Comment</button>
+                    <p id="comment-message" class="text-center mt-2"></p>
+                </form>
+                <div id="comments-list" class="space-y-4">
+                    </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
