@@ -43,8 +43,6 @@ The Manuals folder contains the reference laboratory manuals, problem statements
 Usage
 Clone the repository:
 
-Bash
-
 git clone <repository-url>
 Navigate to the specific subject directory.
 
